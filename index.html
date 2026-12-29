@@ -1432,6 +1432,48 @@ observer.observe(section);
 }
 
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzA9kXI9MkEwcDetcxTk9QJkEK9Vomids",
+  authDomain: "ohna-peace-cup-2026.firebaseapp.com",
+  projectId: "ohna-peace-cup-2026",
+  storageBucket: "ohna-peace-cup-2026.firebasestorage.app",
+  messagingSenderId: "116216070209",
+  appId: "1:116216070209:web:c6ec15047dfccff72346c0"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Connect to Firestore
+const db = getFirestore(app);
+
+// Test database connection
+async function testFirebaseConnection() {
+  try {
+    const snapshot = await getDocs(collection(db, "matches"));
+
+    alert(
+      "Firebase connected successfully! " +
+      snapshot.size +
+      " match document(s) found."
+    );
+
+  } catch (error) {
+    console.error("Firebase connection error:", error);
+    alert("Firebase connection failed. Check your connection and settings.");
+  }
+}
+
+testFirebaseConnection();
+</script>
 </body>
 </html>
